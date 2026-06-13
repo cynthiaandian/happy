@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: rugby-weekend-signup
+    env: node
+    plan: starter
+    buildCommand: ""
+    startCommand: "node server.mjs"
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: signup-data
+      mountPath: /var/data
+      sizeGB: 1

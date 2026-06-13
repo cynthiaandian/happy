@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>橄榄球队周末报名接龙</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">橄榄球队周末课程</p>
+          <h1>报名接龙</h1>
+        </div>
+        <img class="field-badge" src="./assets/field-badge.svg" alt="" />
+      </header>
+
+      <section class="toolbar" aria-label="课程日期">
+        <label class="select-label" for="weekSelect">周末</label>
+        <select id="weekSelect"></select>
+        <div class="day-toggle" role="tablist" aria-label="课程日">
+          <button class="day-button active" type="button" data-day="sat" aria-selected="true">
+            <span>周六</span>
+            <strong id="satLabel"></strong>
+          </button>
+          <button class="day-button" type="button" data-day="sun" aria-selected="false">
+            <span>周日</span>
+            <strong id="sunLabel"></strong>
+          </button>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="统计">
+        <div class="summary-item yes">
+          <strong id="yesCount">0</strong>
+          <span>参加</span>
+        </div>
+        <div class="summary-item maybe">
+          <strong id="maybeCount">0</strong>
+          <span>待定</span>
+        </div>
+        <div class="summary-item no">
+          <strong id="noCount">0</strong>
+          <span>请假</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="formTitle">新增报名</h2>
+          <button id="cancelEditButton" class="ghost-button hidden" type="button">取消</button>
+        </div>
+        <form id="signupForm" autocomplete="off">
+          <label>
+            <span>孩子姓名</span>
+            <input id="childNameInput" name="childName" required maxlength="24" placeholder="例如：小宇" />
+          </label>
+          <label>
+            <span>家长称呼</span>
+            <input id="parentNameInput" name="parentName" maxlength="24" placeholder="可不填" />
+          </label>
+          <fieldset class="status-group">
+            <legend>是否参加</legend>
+            <label class="status-pill">
+              <input type="radio" name="status" value="参加" checked />
+              <span>参加</span>
+            </label>
+            <label class="status-pill">
+              <input type="radio" name="status" value="待定" />
+              <span>待定</span>
+            </label>
+            <label class="status-pill">
+              <input type="radio" name="status" value="请假" />
+              <span>请假</span>
+            </label>
+          </fieldset>
+          <label>
+            <span>备注</span>
+            <textarea id="noteInput" name="note" maxlength="80" rows="2" placeholder="可不填"></textarea>
+          </label>
+          <button class="primary-button" type="submit" id="submitButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>加入接龙</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-head">
+          <h2>名单</h2>
+          <button id="copyButton" class="utility-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="10" height="10" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <div id="signupList" class="signup-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
